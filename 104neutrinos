@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+
+##
+## EPITECH PROJECT, 2025
+## 104neutrino
+## File description:
+## Main file
+##
+
+import sys
+import math
+
+def check_args(ac, av):
+    if ac == 2 and av[1] == "-h":
+        return 0
+    if ac != 5 or av[1][0] == '-':
+        exit(84)
+    for arg in av[1:]:
+        for char in arg:
+            if ord(char) < 48 or ord(char) > 57:
+                exit(84)
+    if int(av[3]) == 0:
+        exit(84)
+    return 0
+
+def check_value(value):
+    if value == "END":
+        exit(0)
+    for char in value:
+        if ord(char) < 48 or ord(char) > 57:
+            exit(84)
+
+def show_result(nb, deviation, arithmetic, root, harmonic):
+    print(f"    Number of values:   {nb}\n" \
+        f"    Standard deviation: {deviation:.2f}\n" \
+        f"    Arithmetic mean:    {arithmetic:.2f}\n" \
+        f"    Root mean square:   {root:.2f}\n" \
+        f"    Harmonic mean:      {harmonic:.2f}\n")
+
+def neutrino(args):
+    value = 0
+    nb = int(args[1])
+    deviation = int(args[4])
+    arithmetic = int(args[2])
+    root = 0
+    harmonic = int(args[3])
+    square = nb * (deviation**2 + arithmetic**2)
+
+    while 1:
+        print("Enter next value: ", end = "")
+        value = input()
+        check_value(value)
+        value = int(value)
+        square += value**2
+        arithmetic = (nb * arithmetic + value) / (nb + 1)
+        root = math.sqrt(square / (nb + 1))
+        harmonic = (nb + 1) / ((nb / harmonic) + (1 / value))
+        deviation = math.sqrt((square / (nb + 1)) - arithmetic**2)
+        nb += 1
+        show_result(nb, deviation, arithmetic, root, harmonic)
+
+def main():
+    av = sys.argv
+    ac = len(av)
+
+    if ac == 2 and av[1] == "-h":
+        print("USAGE\n    ./104neutrinos n a h sd\n\nDESCRIPTION\n    n       " \
+        "number of values\n    a       arithmetic mean\n    h       " \
+        "harmonic mean\n    sd      standard deviation")
+        exit(0)
+    check_args(ac, av)
+    neutrino(av)
+
+main()
